@@ -127,7 +127,7 @@ export function Conversation({ messages, speechLang, onSpeechLangChange, onSpoke
                 ) : (
                   <p className={cn("text-sm", signer ? "text-[#fff1ea]" : "text-muted-foreground")}>{m.status === "error" ? m.error : "Working…"}</p>
                 )}
-                {secondary && <p className={cn("serif-accent mt-1 text-[17px]", signer ? "text-[#fff1ea]" : "text-cocoa/70")}>{secondary}</p>}
+                {secondary && <p className={cn("serif-accent mt-1 text-lg", signer ? "text-[#fff1ea]" : "text-cocoa/70")}>{secondary}</p>}
                 {text && (
                   <div className="mt-1 -mb-1.5 -ml-1.5 flex gap-0.5">
                     <Button
