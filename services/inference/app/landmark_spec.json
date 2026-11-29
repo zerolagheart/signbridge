@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "description": "Landmark subset exchanged between the browser and the inference service. Indices refer to MediaPipe Holistic (pose: 33-point BlazePose, face: 468-point FaceMesh). Change this file only via scripts/sync-spec.mjs so every copy stays identical; bumping 'version' invalidates trained models.",
+  "hand_points": 21,
+  "pose_indices": [0, 11, 12, 13, 14, 15, 16],
+  "face_groups": {
+    "lips": [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 146, 91, 181, 84, 17, 314, 405, 321, 375, 78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308],
+    "left_brow": [70, 63, 105, 66, 107, 55, 65, 52, 53, 46],
+    "right_brow": [300, 293, 334, 296, 336, 285, 295, 282, 283, 276],
+    "nose": [1]
+  },
+  "face_order": ["lips", "left_brow", "right_brow", "nose"],
+  "sequence_length": 32,
+  "target_fps": 20,
+  "coordinate_precision": 4
+}

@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-cocoa: var(--cocoa);
+  --color-maroon: var(--maroon);
+  --color-peach: var(--peach);
+  --color-terracotta: var(--terracotta);
+  --color-felt: var(--felt);
+  --color-paper: var(--paper);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument-sans);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * SignBridge "felt board" world.
+ * Palette lifted from the Humera Health reference (#B11D0D #C75941 #65160F #392521 #FBF5F2 #EA8A6C),
+ * darkened where text sits on it so every pairing clears WCAG AA.
+ */
+:root {
+  --cocoa: #392521;
+  --maroon: #65160f;
+  --terracotta: #b5492f;
+  --terracotta-soft: #c75941;
+  --peach: #ea8a6c;
+  --felt: #f3e4dc;
+  --paper: #fffbf8;
+
+  --background: #fbf5f2;
+  --foreground: var(--cocoa);
+  --card: var(--paper);
+  --card-foreground: var(--cocoa);
+  --popover: var(--paper);
+  --popover-foreground: var(--cocoa);
+  --primary: #a8432d;
+  --primary-foreground: #fff8f4;
+  --secondary: var(--felt);
+  --secondary-foreground: var(--cocoa);
+  --muted: #f4e9e3;
+  --muted-foreground: #7a5e56;
+  --accent: #f6dccf;
+  --accent-foreground: var(--cocoa);
+  --destructive: #b11d0d;
+  --border: #e8d6cc;
+  --input: #9c8277;
+  --ring: #b5492f;
+  --brand: var(--terracotta);
+  --brand-2: var(--peach);
+  --success: #4f6b3a;
+  --warning: #9a5b00;
+  --chart-1: var(--terracotta);
+  --chart-2: var(--peach);
+  --chart-3: var(--success);
+  --chart-4: var(--maroon);
+  --chart-5: var(--cocoa);
+  --radius: 0.9rem;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--cocoa);
+  --sidebar-primary: var(--terracotta);
+  --sidebar-primary-foreground: #fff8f4;
+  --sidebar-accent: var(--felt);
+  --sidebar-accent-foreground: var(--cocoa);
+  --sidebar-border: #e8d6cc;
+  --sidebar-ring: var(--terracotta);
+
+  --felt-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .14 0 0 0 0 .12 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --felt-noise-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-pin: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 10px 24px -14px rgb(57 37 33 / 0.35), 0 2px 5px -2px rgb(57 37 33 / 0.12);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 34px -16px rgb(57 37 33 / 0.4), 0 4px 10px -4px rgb(57 37 33 / 0.16);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scrollbar-color: color-mix(in oklab, var(--cocoa) 30%, transparent) transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--felt-noise);
+    caret-color: var(--terracotta);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--peach) 55%, transparent);
+    color: var(--cocoa);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--cocoa) 22%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* a felt piece pinned to the board */
+  .felt {
+    background-color: var(--paper);
+    background-image: var(--felt-noise);
+    box-shadow: var(--shadow-pin);
+  }
+  .felt-terracotta {
+    background-color: var(--terracotta);
+    background-image: var(--felt-noise-light);
+    color: #fff8f4;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 18px 34px -16px rgb(101 22 15 / 0.55), 0 3px 8px -3px rgb(101 22 15 / 0.3);
+  }
+  .felt-cocoa {
+    background-color: var(--cocoa);
+    background-image: var(--felt-noise-light);
+    color: #fbf5f2;
+  }
+  .felt-peach {
+    background-color: var(--felt);
+    background-image: var(--felt-noise);
+  }
+  /* running stitch just inside the edge */
+  .stitch {
+    position: relative;
+  }
+  .stitch::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1.5px dashed color-mix(in oklab, currentColor 22%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .display {
+    font-family: var(--font-instrument-sans);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .serif-accent {
+    font-family: var(--font-instrument-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .mirror {
+    transform: scaleX(-1);
+  }
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% { rotate: var(--tilt, 0deg); }
+  30% { rotate: calc(var(--tilt, 0deg) - 4deg); }
+  65% { rotate: calc(var(--tilt, 0deg) + 3deg); }
+}
+@keyframes ring-out {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
