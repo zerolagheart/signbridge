@@ -9,6 +9,9 @@ __pycache__
 services/inference/data/
 services/inference/models/*
 !services/inference/models/.gitkeep
+# trained checkpoints are small and baked into the Docker image, so they are committed
+!services/inference/models/static/
+!services/inference/models/sequence/
 .vercel
 
 *.tsbuildinfo

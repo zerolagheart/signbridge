@@ -152,8 +152,20 @@ language; if none exists (common for Marathi) and `GOOGLE_TTS_API_KEY` is set,
 
 ## 5. Models & data
 
-No pretrained weights are bundled — shipping a model that pretends to recognise
-ASL would violate the honesty contract. Three supported ways to get one:
+One small model is bundled: an A–Z fingerspelling handshape classifier
+(`models/static/`) trained on the MIT-licensed
+[ASLNow! dataset](https://huggingface.co/datasets/sid220/asl-now-fingerspelling)
+(2,122 single-hand handshapes from several signers). Its 98.1% validation
+accuracy is measured on held-out handshapes from those same signers, so expect
+less on new signers, cameras and lighting. J and Z are signed with motion and a
+still handshape only approximates them. No whole-sign (sequence) model is
+bundled: a model that pretended to recognise ASL signs it was never trained on
+would violate the honesty contract. Ways to train more:
+
+0. **Single-hand landmark JSON** — `ml/import_hand_json.py` imports
+   `root/<label>/<file>.json` files of 21 MediaPipe hand points (the bundled
+   model's source). Each handshape is stored as a right hand plus its mirror,
+   so the model works for either hand.
 
 1. **Studio (built-in)** — record your own samples in the browser for letters,
    digits or words, then train from the UI. Small vocabularies (5–30 classes,
@@ -209,7 +221,7 @@ signbridge/
    │  ├─ session.py                 # per-connection recognition state machine
    │  ├─ samples.py  training.py    # sample store, training jobs
    ├─ ml/                           # offline: dataset import, landmark extraction, training CLI
-   ├─ models/                       # trained checkpoints (git-ignored)
+   ├─ models/                       # trained checkpoints, baked into the Docker image
    ├─ data/                         # recorded samples (git-ignored)
    └─ tests/
 ```

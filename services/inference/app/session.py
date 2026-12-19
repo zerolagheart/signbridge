@@ -32,6 +32,7 @@ class Tuning:
     hold_frames: int = 7          # stable arg-max frames before a letter is accepted
     still_motion: float = 0.12    # palm-lengths/frame; below = hand is holding a shape
     release_motion: float = 0.35  # above = hand moved, the same letter may repeat
+    release_gap_frames: int = 3   # hand-less frames that count as a drop; shorter gaps are tracking flicker
     unclear_hold_frames: int = 30
     # signs
     min_frames: int = 12
@@ -118,6 +119,7 @@ class RecognitionSession:
         self.brow_baseline: float | None = None
         self.brow_raised_frames = 0
         self.segment_frames = 0
+        self.no_hand_frames = 0
         self.spell = _SpellState()
         self.sign = _SignState(votes=deque(maxlen=self.tune.vote_k))
         self.last_path: str | None = None
@@ -164,12 +166,18 @@ class RecognitionSession:
         self._track_brows(frame, hands)
 
         if not hands:
+            self.no_hand_frames += 1
+            if self.no_hand_frames >= self.tune.release_gap_frames:
+                # a deliberate hand drop lets the same letter be spelled again (double letters)
+                self.spell.released = True
+                self.spell.stable_count = 0
             if (not self.paused and self.last_hand_t is not None
                     and t - self.last_hand_t >= self.config.pause_ms):
                 events.extend(self.flush(t))
                 events.append({"type": "pause", "t": t})
                 self.paused = True
         else:
+            self.no_hand_frames = 0
             self.last_hand_t = t
             self.paused = False
             self.segment_frames += 1

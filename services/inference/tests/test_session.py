@@ -66,6 +66,26 @@ def test_same_letter_not_repeated_without_release(rng):
     assert len(tokens(ev)) == 1
 
 
+def test_short_hand_drop_allows_double_letter(rng):
+    reg = StubRegistry(static_labels=["L", "O"])
+    reg.next["static"] = [0.95, 0.05]
+    s = RecognitionSession(reg, SessionConfig(mode="spelling", threshold=0.7))
+    held = [make_frame(rng, hand_template(5)) for _ in range(12)]
+    drop = [make_frame(rng, right=False) for _ in range(4)]  # ~200 ms, well under the pause
+    ev, _ = run(s, held + drop + held)
+    assert [e["value"] for e in tokens(ev)] == ["L", "L"]
+    assert not any(e["type"] == "pause" for e in ev)
+
+
+def test_single_frame_flicker_does_not_repeat_letter(rng):
+    reg = StubRegistry(static_labels=["L", "O"])
+    reg.next["static"] = [0.95, 0.05]
+    s = RecognitionSession(reg, SessionConfig(mode="spelling", threshold=0.7))
+    held = [make_frame(rng, hand_template(5)) for _ in range(12)]
+    ev, _ = run(s, held + [make_frame(rng, right=False)] + held)
+    assert [e["value"] for e in tokens(ev)] == ["L"]
+
+
 def test_low_confidence_hold_yields_unclear(rng):
     reg = StubRegistry(static_labels=["A", "B"])
     reg.next["static"] = [0.55, 0.45]

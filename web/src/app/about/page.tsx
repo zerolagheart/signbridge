@@ -99,8 +99,10 @@ export default function AboutPage() {
         </h2>
         <ModelStatus />
         <p className="text-[15px] text-muted-foreground">
-          No pretrained weights ship with SignBridge. Full ASL recognition needs large, diverse training data. A model only recognises the
-          signs it was trained on, and its validation accuracy is shown above exactly as measured. Ways to get one:
+          SignBridge ships one small model: A–Z fingerspelling handshapes, trained on the MIT-licensed ASLNow! dataset. Its accuracy
+          above was measured on handshapes from the same signers it learned from, so expect it to be lower for you. J and Z are signed
+          with motion, so they are less reliable. No whole-sign model ships: full ASL recognition needs large, diverse training data,
+          and a model only recognises the signs it was trained on. Ways to add more:
         </p>
         <Bullets
           items={[

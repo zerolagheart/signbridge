@@ -10,9 +10,12 @@ webcam → MediaPipe Holistic (browser) → landmarks ──WebSocket──► P
              speech ◄── translation ◄── sentence (LLM / rules)   ◄──┘
 ```
 
-**Honesty contract.** No pretrained ASL weights are bundled and nothing is
-guessed. Until you train or import a model, the app says recognition is
-unavailable. Every recognised sign has a confidence score. Unclear signs trigger
+**Honesty contract.** Nothing is guessed. One small model ships: A–Z
+fingerspelling handshapes, trained on the MIT-licensed
+[ASLNow! dataset](https://huggingface.co/datasets/sid220/asl-now-fingerspelling).
+It scores 98.1% on held-out handshapes from the signers it learned from, so
+expect less on new signers. No whole-sign model ships; until you train or import
+one, the app says sign recognition is unavailable. Every recognised sign has a confidence score. Unclear signs trigger
 a "please repeat" prompt instead of a guess. Validation accuracy is shown
 exactly as measured. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -70,7 +73,7 @@ services/inference/         FastAPI + PyTorch service (Hugging Face Spaces / Mod
 ## Deploy
 
 - **Web → Vercel:** import the repo, set the root directory to `web`, and add the env vars from `web/.env.example`.
-- **Inference → Hugging Face Spaces (Docker):** see [services/inference/README.md](services/inference/README.md). Set `ALLOWED_ORIGINS` to the Vercel URL and `ENABLE_TRAINING=false`.
+- **Inference → any Docker host (Render, Hugging Face Spaces):** build from `services/inference`; see [services/inference/README.md](services/inference/README.md). Set `ALLOWED_ORIGINS` to the Vercel URL and `ENABLE_TRAINING=false`.
 
 ## Tests
 
